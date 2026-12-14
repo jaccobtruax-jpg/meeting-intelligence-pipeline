@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Intelligence Pipeline</title>
+<meta name="description" content="From call recording to AI summary, coaching, and CRM. A verified end-to-end pipeline demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #5b6577;
+    --line: #e2e8f0;
+    --bg: #ffffff;
+    --soft: #f6f8fb;
+    --blue: #0f3d91;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --green: #15803d;
+    --amber: #b45309;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: var(--mono); font-size: 0.87em; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+  pre { background: #0d1117; color: #e6edf3; border-radius: 10px; padding: 20px 22px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.75; margin: 18px 0; }
+  pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .inner { max-width: 980px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  nav .brand { font-weight: 800; font-size: 15px; letter-spacing: 0.02em; color: var(--blue); }
+  nav .links { display: flex; gap: 18px; font-size: 13.5px; font-weight: 600; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--accent); text-decoration: none; }
+
+  header.hero {
+    background: linear-gradient(160deg, #ffffff 0%, #eef4ff 55%, #e0ecff 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 84px 24px 70px;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; color: var(--blue); max-width: 720px; }
+  .hero p.lead { margin-top: 20px; max-width: 640px; color: var(--muted); font-size: 19px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 34px; }
+  .flow .chip { background: #fff; border: 1.5px solid #bcd3f7; color: var(--blue); font-weight: 600; font-size: 13.5px; border-radius: 999px; padding: 8px 16px; }
+  .flow .arrow { color: #93a5c4; font-weight: 700; }
+  .meta { margin-top: 26px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+  .meta span b { color: var(--ink); font-weight: 700; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 20px 24px 90px; }
+  section { padding: 46px 0 10px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  .step-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 3px 10px; margin-bottom: 14px; }
+  h2 { font-size: 28px; letter-spacing: -0.015em; font-weight: 800; color: var(--blue); margin-bottom: 14px; }
+  h3 { font-size: 17px; font-weight: 700; margin: 26px 0 8px; }
+  section > p { max-width: 760px; color: #334155; margin-bottom: 12px; }
+  ul, ol { margin: 10px 0 16px 22px; }
+  li { margin-bottom: 7px; color: #334155; }
+  li b, p b { color: var(--ink); }
+  .quote { border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; padding: 12px 18px; margin: 14px 0; color: #1e3a6e; font-style: italic; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 14.5px; }
+  th { text-align: left; background: var(--blue); color: #fff; font-weight: 700; padding: 10px 14px; }
+  th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--soft); }
+  td code { white-space: nowrap; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 18px 0 10px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: #fff; }
+  .card .num { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
+  .card h4 { font-size: 15.5px; font-weight: 700; margin: 6px 0 6px; color: var(--ink); }
+  .card p { font-size: 13.8px; color: var(--muted); line-height: 1.6; }
+
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; vertical-align: 1px; }
+  .badge.ok { background: #dcfce7; color: var(--green); }
+  .badge.open { background: #fef3c7; color: var(--amber); }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 24px; text-align: center; color: var(--muted); font-size: 13.5px; }
+  footer .links { margin-top: 8px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    nav .links { display: none; }
+    pre { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="brand">FLASHREV · MEETING INTELLIGENCE</span>
+    <div class="links">
+      <a href="#access">Access</a>
+      <a href="#data">The data</a>
+      <a href="#transcription">Transcription</a>
+      <a href="#coaching">Coaching</a>
+      <a href="#crm">CRM</a>
+      <a href="#meddpicc">MEDDPICC</a>
+      <a href="#lessons">Lessons</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Pipeline Demo · Verified End to End</div>
+    <h1>From call recording to coaching to CRM, in one loop.</h1>
+    <p class="lead">A working pipeline run on a real sales call: the meeting bot joins, the API delivers the summary and recording, we transcribe and coach, and everything lands back in the CRM deal. No mocks, every step verified against live APIs.</p>
+    <div class="flow">
+      <span class="chip">Booked meeting</span><span class="arrow">→</span>
+      <span class="chip">Bot joins + records</span><span class="arrow">→</span>
+      <span class="chip">AI summary</span><span class="arrow">→</span>
+      <span class="chip">Transcript</span><span class="arrow">→</span>
+      <span class="chip">Coaching</span><span class="arrow">→</span>
+      <span class="chip">CRM + tasks</span>
+    </div>
+    <div class="meta">
+      <span><b>1</b> real call</span>
+      <span><b>39</b> minutes of audio</span>
+      <span><b>6</b> HubSpot tasks created</span>
+      <span><b>6 of 8</b> MEDDPICC sections verified from one call</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="access">
+  <div class="step-tag">Part 1 · Access</div>
+  <h2>The capability boundary is per-host, not per-product</h2>
+  <p>The direct service hosts require a console session token. The same services, behind the API gateway, answer to the API key.</p>
+  <table>
+    <tr><th>Host</th><th>Same paths</th><th>Result</th></tr>
+    <tr><td><code>meeting-api.flashintel.ai</code></td><td>bot/setting, booked/*</td><td>407 "Please login again"</td></tr>
+    <tr><td><code>call-api.flashintel.ai</code></td><td>call/contact</td><td>407 "Please login again"</td></tr>
+    <tr><td><code>agent-api.flashintel.ai</code></td><td>callRecord/pageList</td><td>407 "Please login again"</td></tr>
+    <tr><td><code>open-ai-api.flashlabs.ai/meeting-svc</code></td><td>same meeting paths</td><td>200 with <code>X-API-Key</code></td></tr>
+    <tr><td><code>open-ai-api.flashlabs.ai/callsvc</code></td><td>call/contact</td><td>200 with <code>X-API-Key</code></td></tr>
+  </table>
+  <p>Verified calls on the gateway:</p>
+  <pre><code>POST /meeting-svc/meeting/api/v1/booked/meeting/list   {page, pageSize}
+GET  /meeting-svc/meeting/api/v1/booked/meeting/{id}    → detail + mediaUrl (MP4)
+GET  /meeting-svc/meeting/api/v1/booked/summary/{id}   → {finishStatus, summaryContent}</code></pre>
+</section>
+
+<section id="data">
+  <div class="step-tag">Part 2 · The data</div>
+  <h2>What one bot meeting returns</h2>
+  <p><code>summaryContent</code> is a structured, per-meeting record:</p>
+  <ul>
+    <li><code>meetingPurpose</code>, <code>keyTakeaways[]</code>, <code>nextSteps[]</code></li>
+    <li><code>keyStakeholders[]</code> with role and speaker</li>
+    <li><code>topics[]</code> with named topics and sub-topics</li>
+    <li><code>clientReaction</code>: behavior, needs, pain points, positive feedback</li>
+  </ul>
+  <p>Plus the meeting detail: <code>mediaUrl</code> (the MP4 recording), duration, bot status and off-reason, attendees, conference URL. There is no verbatim transcript endpoint on this surface, twelve shapes probed, all 404. The summary and recording are what the API gives you.</p>
+</section>
+
+<section id="transcription">
+  <div class="step-tag">Part 3 · Transcription</div>
+  <h2>The raw words, when you need them</h2>
+  <p>ffmpeg converts the recording to 16 kHz mono WAV, faster-whisper transcribes it on CPU. The interesting part is the failure mode: recent PyAV releases dropped the <code>metadata_errors</code> kwarg that faster-whisper's loader passes.</p>
+  <pre><code>ffmpeg -y -i meeting.mp4 -ar 16000 -ac 1 -c:a pcm_s16le meeting.wav
+
+# patch faster_whisper.transcribe.decode_audio with a stdlib wave reader
+# (patch the attribute in the transcribe module: it binds the function at import)
+WhisperModel("small", device="cpu", compute_type="int8").transcribe(
+    "meeting.wav", language="en", vad_filter=True)</code></pre>
+  <p>2,312 seconds of audio, 592 segments, roughly 15-20 minutes of CPU time. The working script is in <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/transcribe.py">examples/transcribe.py</a>.</p>
+</section>
+
+<section id="coaching">
+  <div class="step-tag">Part 4 · Coaching</div>
+  <h2>The transcript changes conclusions</h2>
+  <p>The summary alone supports a full behavioral review. The transcript adds verbatim grounding, and sometimes it rewrites the call. Real example from this run:</p>
+  <div class="quote">The summary said the prospect had seen the competitor. The transcript revealed he had already cleared that competitor through their TPRM process. Compliance went from a formality to the competitive battle.</div>
+  <p>Coaching output people actually act on: one-line bottom line, <b>do this on the next call</b>, <b>stop doing</b>, <b>keep doing</b>, and a pre-call checklist. The full example: <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/coaching-report.md">examples/coaching-report.md</a>.</p>
+</section>
+
+<section id="crm">
+  <div class="step-tag">Part 5 · CRM</div>
+  <h2>Next steps, notes, and tasks that land on the deal</h2>
+  <p>HubSpot private app token with <code>crm.objects.deals.write</code> and <code>crm.objects.notes.write</code>. A read-only token fails with <code>MISSING_SCOPES</code> on the first write while reads keep working, which is exactly how a silent failure looks.</p>
+  <pre><code>PATCH /crm/v3/objects/deals/{id}
+      {"properties": {"hs_next_step": "12/10 \"SB\" — ..."}}
+
+POST /crm/v3/objects/notes
+     {"properties": {"hs_note_body": "&lt;h2&gt;Coaching...&lt;/h2&gt;"}}
+
+POST /crm/v3/associations/note/deal/batch/create
+     {"inputs": [{"from": {"id": "&lt;note_id&gt;"},
+                 "to":   {"id": "&lt;deal_id&gt;"},
+                 "type": "note_to_deal"}]}</code></pre>
+  <p>Gotcha: the ids go in the body, not in the URL path. The older <code>fromObjectId/toObjectId/types</code> shape is rejected with a 400 that names the required fields. And the rule that makes the rest reliable: <b>verify every write by reading it back</b>.</p>
+</section>
+
+<section id="meddpicc">
+  <div class="step-tag">Part 6 · MEDDPICC</div>
+  <h2>One call, six sections verified</h2>
+  <p>The same data renders as a MEDDPICC map with <span class="badge ok">VERIFIED</span> and <span class="badge open">OPEN</span> markers. Verified items are things the prospect actually said. OPEN items double as the discovery agenda for the next call.</p>
+  <ul>
+    <li><b>M</b> Metrics: cycle length, pipeline count, deal size, the manual-entry cost</li>
+    <li><b>D</b> Criteria: the exact product asks, the compliance checklist (SOC 2 + cyber insurance)</li>
+    <li><b>D</b> Process: demo date, who may join, then onboarding fit, TPRM, go/no-go</li>
+    <li><b>I</b> Pain: verbatim quotes, the tools being replaced</li>
+    <li><b>C</b> Competition: the one to beat, with evidence it already cleared compliance</li>
+    <li><b>E, C</b> Economic buyer and Champion: the OPEN gaps that drive the next meeting</li>
+  </ul>
+  <p>Full map: <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/meddpicc-map.md">examples/meddpicc-map.md</a>.</p>
+</section>
+
+<section id="lessons">
+  <div class="step-tag">Lessons</div>
+  <h2>Five transferable engineering lessons</h2>
+  <div class="grid">
+    <div class="card"><div class="num">01</div><h4>Per-host boundaries</h4><p>The same service can be session-gated on its direct host and API-key friendly on the gateway. Never conclude "needs a session" from one host.</p></div>
+    <div class="card"><div class="num">02</div><h4>Verify by read-back</h4><p>A successful POST is not a successful task. Read every write back before declaring success.</p></div>
+    <div class="card"><div class="num">03</div><h4>Shapes drift</h4><p>Association payloads changed between API versions. The validation error names the required fields, read it.</p></div>
+    <div class="card"><div class="num">04</div><h4>No transcript ≠ no transcript</h4><p>Summary plus recording still close the loop. Transcribing locally is one ffmpeg call away.</p></div>
+    <div class="card"><div class="num">05</div><h4>Secrets stay in env</h4><p>Keys never enter the repo, the doc, or the page. Public demo, zero credentials.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>Meeting Intelligence Pipeline · built and run on a real call, verified end to end</div>
+  <div class="links">
+    <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline">Repository</a>
+    <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/coaching-report.md">Coaching example</a>
+    <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/meddpicc-map.md">MEDDPICC example</a>
+    <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/transcribe.py">Transcribe script</a>
+  </div>
+</footer>
+
+</body>
+</html>
