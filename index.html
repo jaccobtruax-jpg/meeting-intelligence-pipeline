@@ -16,6 +16,8 @@
     --blue: #0f3d91;
     --accent: #2563eb;
     --soft: #f7f9fc;
+    --green: #15803d;
+    --amber: #b45309;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); line-height: 1.75; font-size: 18px; background: #fff; }
@@ -23,7 +25,7 @@
   header { text-align: center; padding: 84px 24px 56px; background: linear-gradient(170deg, #ffffff 0%, #eef4ff 70%, #e4efff 100%); }
   .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
   h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; color: var(--blue); }
-  .sub { margin: 22px auto 0; max-width: 560px; font-size: 20px; color: #4b5563; }
+  .sub { margin: 22px auto 0; max-width: 580px; font-size: 20px; color: #4b5563; }
   main { max-width: 760px; margin: 0 auto; padding: 24px 24px 90px; }
   h2 { font-size: 30px; letter-spacing: -0.015em; font-weight: 800; color: var(--blue); margin: 64px 0 8px; }
   .sec-sub { color: var(--muted); font-size: 18px; margin-bottom: 28px; }
@@ -37,6 +39,24 @@
   .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
   .card p { font-size: 15.5px; color: #4b5563; line-height: 1.6; }
   .card .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: #eff6ff; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+
+  .doc { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 22px 0; }
+  .doc-head { background: var(--soft); border-bottom: 1px solid var(--line); padding: 10px 18px; font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .doc-body { padding: 18px 20px; font-size: 16px; color: #1f2937; }
+  .doc-body h4 { font-size: 15px; font-weight: 700; margin: 14px 0 4px; color: var(--ink); }
+  .doc-body h4:first-child { margin-top: 0; }
+  .doc-body ol, .doc-body ul { margin: 6px 0 6px 22px; }
+  .doc-body li { margin-bottom: 6px; font-size: 15.5px; line-height: 1.6; }
+  .doc-body p { font-size: 15.5px; margin-bottom: 8px; }
+  .tag-ok { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: #dcfce7; color: var(--green); vertical-align: 1px; }
+  .tag-open { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: #fef3c7; color: var(--amber); vertical-align: 1px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th { text-align: left; background: var(--soft); color: var(--ink); font-weight: 700; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14.5px; }
+  td:last-child, th:last-child { text-align: right; }
+  tr:last-child td { border-bottom: none; }
+
   .ways { margin-top: 8px; }
   .way { padding: 20px 0; border-bottom: 1px solid var(--line); }
   .way:last-of-type { border-bottom: none; }
@@ -50,7 +70,7 @@
   .trust li { margin-bottom: 10px; color: #374151; font-size: 16.5px; }
   .trust li:last-child { margin-bottom: 0; }
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 24px 56px; }
-  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } td:last-child, th:last-child { text-align: left; } }
 </style>
 </head>
 <body>
@@ -79,14 +99,99 @@
     <div><h3>It all goes on the deal</h3><p>A minute after the call ends, the HubSpot deal is up to date.</p></div>
   </div>
 
-  <h2>What you'll see</h2>
-  <p class="sec-sub">Four things, on every deal with a recorded call.</p>
+  <h2>What's on the deal now</h2>
+  <p class="sec-sub">Everything below was added after one call. This is the actual content, not a mockup.</p>
 
-  <div class="cards">
-    <div class="card"><span class="tag">Top of the deal</span><h3>Next step</h3><p>What to do next, written out for you.</p></div>
-    <div class="card"><span class="tag">Notes</span><h3>Coaching</h3><p>What went well, what to change, and what to do before the next call.</p></div>
-    <div class="card"><span class="tag">Notes</span><h3>Deal map</h3><p>What we know about the deal, and what is still missing.</p></div>
-    <div class="card"><span class="tag">Tasks</span><h3>Your to-dos</h3><p>Each action, with a due date. Tick them off as you go.</p></div>
+  <div class="doc">
+    <div class="doc-head">Next step &middot; the field at the top of the deal</div>
+    <div class="doc-body">
+      <p><b>12/10 "SB"</b> &mdash; Send Alex pre-meeting materials and FlashLabs compliance docs before Monday's deep dive; send the Worker Router one-pager for internal circulation; schedule the deep-dive demo Monday 2PM ET with Sam, Alex, and head of sales; prepare the demo using this call's recording plus superuser use cases.</p>
+    </div>
+  </div>
+
+  <div class="doc">
+    <div class="doc-head">Coaching &middot; note on the deal</div>
+    <div class="doc-body">
+      <p><b>Bottom line:</b> strong discovery and positioning, weak on competitor intel, pricing, and the compliance gate. The call earned Monday's demo. The demo must not repeat this call's gaps.</p>
+      <h4>Do this on Monday</h4>
+      <ol>
+        <li>Open with: "What did WeFlow get right that pulled you in?" You never asked. He had already seen demos and cleared WeFlow through TPRM. You cannot beat it blind.</li>
+        <li>Lead with his number, not your features. Manual Salesforce entry on a 7-month cycle across 4 pipelines. Show the map updating live, with a human acceptance control.</li>
+        <li>Demo his use case, not yours. He coaches his team on calls today. Show call coaching on the recording of THIS call. The notetaker is table stakes to him; coaching is the differentiator.</li>
+        <li>Have the TPRM pack in the room: SOC 2 plus cyber insurance. WeFlow already passed this exact gate ("do you guys have a sock too? Do you have cyber insurance?").</li>
+        <li>Get a number before the demo ends. He said he will check pricing online. Anchor your package for a 4-pipeline org before he reads a stale page.</li>
+      </ol>
+      <h4>Stop doing</h4>
+      <ul>
+        <li>Differentiating against WeFlow without knowing what he liked about it. You described it as "just a Salesforce layer" blind. Ask first, then differentiate.</li>
+        <li>Leaving compliance as a promise instead of a deliverable. He named the owner: "my risk, risk and compliance team handles" TPRM. Send them the docs directly.</li>
+      </ul>
+      <h4>Keep doing</h4>
+      <ul>
+        <li>Pain-first discovery and clean scheduling (turned an 11am conflict into a locked 2pm Monday).</li>
+        <li>The one-pager for internal circulation. That is your champion move and it is already moving.</li>
+      </ul>
+      <h4>Checklist, one email, before Monday 2PM</h4>
+      <ul>
+        <li>Pre-meeting materials + compliance docs (SOC 2, cyber insurance)</li>
+        <li>Worker Router one-pager</li>
+        <li>Pricing (he will look online; make the page match what you quote)</li>
+        <li>Invite: Sam, Alex, head of sales, possible technical lead</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="doc">
+    <div class="doc-head">Deal map &middot; note on the deal</div>
+    <div class="doc-body">
+      <h4>M - Metrics <span class="tag-ok">Verified</span></h4>
+      <p>7-month sales cycle, 4 sales pipelines (fintech + bank divisions). Manual Salesforce entry is a real time cost for his reps.</p>
+      <h4>E - Economic buyer <span class="tag-open">Open</span></h4>
+      <p>Alex is the evaluator and decision maker (VP Sales), but the economic buyer is not confirmed. TPRM sits with risk &amp; compliance, so expect a committee.</p>
+      <h4>D - Decision criteria <span class="tag-ok">Verified</span></h4>
+      <p>One command center, Salesforce automation with human acceptance, MEDDPIC support. Must pass TPRM: SOC 2 + cyber insurance. Pricing and onboarding time.</p>
+      <h4>D - Decision process <span class="tag-ok">Verified</span></h4>
+      <p>Deep-dive demo Monday 12/14 2PM ET. Technical lead may join. Then onboarding fit + pricing, TPRM review, go/no-go.</p>
+      <h4>P - Paper process <span class="tag-ok">Verified</span></h4>
+      <p>TPRM questionnaire, exact checklist: SOC 2, cyber insurance. Procurement is <span class="tag-open">Open</span>, ask Monday.</p>
+      <h4>I - Pain <span class="tag-ok">Verified</span></h4>
+      <p>Manual Salesforce entry. Aida acquired and unavailable, Gong too expensive. "I'm on Salesforce, whether I want to be or not." Wants call coaching and deal Q&amp;A.</p>
+      <h4>C - Champion <span class="tag-open">Open</span></h4>
+      <p>No champion named yet. The one-pager circulation is the play in motion. Check who reads it.</p>
+      <h4>C - Competition <span class="tag-ok">Verified</span></h4>
+      <p>WeFlow: liked it, and already cleared Synctera TPRM. The one to beat. Aida being replaced, Gong used before.</p>
+      <p><b>Status: 6 of 8 sections verified from one call. Open gaps: Economic buyer and Champion.</b></p>
+    </div>
+  </div>
+
+  <div class="doc">
+    <div class="doc-head">Tasks &middot; six to-dos on the deal</div>
+    <table>
+      <tr><th>Task</th><th>Due</th></tr>
+      <tr><td>Confirm Monday 2PM demo invite, ask if a technical lead joins</td><td>Fri 12/11, 12:00</td></tr>
+      <tr><td>Send pre-meeting materials + compliance docs (SOC 2, cyber insurance)</td><td>Fri 12/11, 17:00</td></tr>
+      <tr><td>Send the Worker Router one-pager</td><td>Fri 12/11, 17:00</td></tr>
+      <tr><td>Verify pricing page matches the quote, prep package for a 4-pipeline org</td><td>Fri 12/11, 17:00</td></tr>
+      <tr><td>Prepare demo: deal map + call coaching on this call's recording</td><td>Mon 12/14, 10:00</td></tr>
+      <tr><td>Get Alex's budget number in the demo</td><td>Mon 12/14, 15:00</td></tr>
+    </table>
+  </div>
+
+  <div class="doc">
+    <div class="doc-head">Deal fields &middot; filled from the call</div>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Amount</td><td>$60,000</td></tr>
+      <tr><td>Stage</td><td>Opportunity Identified</td></tr>
+      <tr><td>Close date</td><td>Dec 31</td></tr>
+      <tr><td>Deal type</td><td>New Business</td></tr>
+      <tr><td>Financial services deal</td><td>Yes</td></tr>
+      <tr><td>Deal risk</td><td>3 of 5</td></tr>
+      <tr><td>Account health</td><td>Green</td></tr>
+      <tr><td>Quality</td><td>Education Needed</td></tr>
+      <tr><td>Next step due</td><td>Dec 14</td></tr>
+      <tr><td>Description</td><td>Synctera, banking/payments platform (BaaS). Alex Sklar, VP Sales, evaluating FlashLabs as Ada replacement (previously Gong). Needs AI call recording + native deal intelligence in one command center, Salesforce automation with human acceptance, MEDDPIC tracking. 4 pipelines, 7-month cycle, regulated. Main competitor WeFlow (already cleared their TPRM).</td></tr>
+    </table>
   </div>
 
   <h2>Want to change something?</h2>
