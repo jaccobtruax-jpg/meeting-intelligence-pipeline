@@ -3,186 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meeting to HubSpot: the process and how to change it</title>
-<meta name="description" content="What happens after a sales call: the bot captures it, the summary lands on the deal, and how to edit or redo any of it.">
+<title>Your meetings, already in HubSpot</title>
+<meta name="description" content="After every call, the notes, next steps, and tasks are on the deal. Here is the whole thing in one minute.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0f172a;
-    --muted: #5b6577;
-    --line: #e2e8f0;
-    --bg: #ffffff;
-    --soft: #f6f8fb;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
     --blue: #0f3d91;
     --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --green: #15803d;
-    --amber: #b45309;
+    --soft: #f7f9fc;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; font-size: 17px; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); line-height: 1.75; font-size: 18px; background: #fff; }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .inner { max-width: 980px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  nav .brand { font-weight: 800; font-size: 15px; letter-spacing: 0.02em; color: var(--blue); }
-  nav .links { display: flex; gap: 18px; font-size: 13.5px; font-weight: 600; }
-  nav .links a { color: var(--muted); }
-  nav .links a:hover { color: var(--accent); text-decoration: none; }
-  header.hero { background: linear-gradient(160deg, #ffffff 0%, #eef4ff 55%, #e0ecff 100%); border-bottom: 1px solid var(--line); padding: 84px 24px 66px; }
-  .hero-inner { max-width: 980px; margin: 0 auto; }
-  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-  h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.14; letter-spacing: -0.02em; font-weight: 800; color: var(--blue); max-width: 780px; }
-  .hero p.lead { margin-top: 20px; max-width: 660px; color: var(--muted); font-size: 19px; }
-  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 34px; }
-  .flow .chip { background: #fff; border: 1.5px solid #bcd3f7; color: var(--blue); font-weight: 600; font-size: 13.5px; border-radius: 999px; padding: 8px 16px; }
-  .flow .arrow { color: #93a5c4; font-weight: 700; }
-  main { max-width: 980px; margin: 0 auto; padding: 20px 24px 90px; }
-  section { padding: 46px 0 12px; border-bottom: 1px solid var(--line); }
-  section:last-of-type { border-bottom: none; }
-  .step-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 3px 10px; margin-bottom: 14px; }
-  h2 { font-size: 28px; letter-spacing: -0.015em; font-weight: 800; color: var(--blue); margin-bottom: 14px; }
-  h3 { font-size: 18px; font-weight: 700; margin: 26px 0 8px; }
-  section > p { max-width: 780px; color: #334155; margin-bottom: 12px; }
-  ul, ol { margin: 10px 0 16px 22px; }
-  li { margin-bottom: 9px; color: #334155; }
-  li b, p b { color: var(--ink); }
-  table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 15px; }
-  th { text-align: left; background: var(--blue); color: #fff; font-weight: 700; padding: 11px 14px; }
-  th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
-  td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  tr:nth-child(even) td { background: var(--soft); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 18px 0 10px; }
-  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: #fff; }
-  .card h4 { font-size: 15.5px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
-  .card p { font-size: 13.8px; color: var(--muted); line-height: 1.6; }
-  .ask { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 8px 0; font-size: 15px; color: #1e293b; }
-  .ask::before { content: "You: "; font-weight: 800; color: var(--accent); }
-  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; vertical-align: 1px; }
-  .badge.ok { background: #dcfce7; color: var(--green); }
-  .badge.open { background: #fef3c7; color: var(--amber); }
-  .note-box { border: 1.5px solid #fcd34d; background: #fffbeb; border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 15px; color: #78350f; }
-  footer { border-top: 1px solid var(--line); padding: 34px 24px; text-align: center; color: var(--muted); font-size: 13.5px; }
-  footer .links { margin-top: 8px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-  @media (max-width: 640px) { nav .links { display: none; } }
+  header { text-align: center; padding: 84px 24px 56px; background: linear-gradient(170deg, #ffffff 0%, #eef4ff 70%, #e4efff 100%); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; color: var(--blue); }
+  .sub { margin: 22px auto 0; max-width: 560px; font-size: 20px; color: #4b5563; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 24px 90px; }
+  h2 { font-size: 30px; letter-spacing: -0.015em; font-weight: 800; color: var(--blue); margin: 64px 0 8px; }
+  .sec-sub { color: var(--muted); font-size: 18px; margin-bottom: 28px; }
+  .step { display: flex; gap: 20px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .step:last-of-type { border-bottom: none; }
+  .n { flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+  .step p { color: #4b5563; font-size: 17px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; background: #fff; }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+  .card p { font-size: 15.5px; color: #4b5563; line-height: 1.6; }
+  .card .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: #eff6ff; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+  .ways { margin-top: 8px; }
+  .way { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .way:last-of-type { border-bottom: none; }
+  .way h3 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+  .way p { color: #4b5563; font-size: 17px; }
+  .say { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; font-size: 16.5px; color: #1f2937; }
+  .say::before { content: "\201C"; color: var(--accent); font-weight: 800; }
+  .say::after { content: "\201D"; color: var(--accent); font-weight: 800; }
+  .trust { background: var(--soft); border-radius: 16px; padding: 28px 30px; margin-top: 20px; }
+  .trust ul { margin: 0 0 0 20px; }
+  .trust li { margin-bottom: 10px; color: #374151; font-size: 16.5px; }
+  .trust li:last-child { margin-bottom: 0; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 24px 56px; }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="inner">
-    <span class="brand">FLASHREV · MEETING INTELLIGENCE</span>
-    <div class="links">
-      <a href="#process">The process</a>
-      <a href="#lands">What lands where</a>
-      <a href="#change">How to change it</a>
-      <a href="#ask">What to ask for</a>
-      <a href="#rules">Guardrails</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">How it works · For the sales team</div>
-    <h1>From the call to the deal, and how to change anything that lands there.</h1>
-    <p class="lead">Every booked meeting gets captured by the bot, summarized, and written onto the CRM deal: next step, coaching, MEDDPICC, tasks. Here is exactly what happens, where it lives in HubSpot, and how to edit or redo it.</p>
-    <div class="flow">
-      <span class="chip">Call happens</span><span class="arrow">→</span>
-      <span class="chip">Bot joins + captures</span><span class="arrow">→</span>
-      <span class="chip">Summary written</span><span class="arrow">→</span>
-      <span class="chip">Deal updated</span><span class="arrow">→</span>
-      <span class="chip">Tasks for you</span>
-    </div>
-  </div>
+<header>
+  <div class="eyebrow">Meeting Intelligence</div>
+  <h1>Your meetings are<br>already in HubSpot.</h1>
+  <p class="sub">Every call gets captured, written up, and added to the deal. Notes, next steps, and tasks. Nothing for you to do.</p>
 </header>
 
 <main>
 
-<section id="process">
-  <div class="step-tag">The process</div>
-  <h2>Four steps, nothing to do on your side</h2>
-  <ol>
-    <li><b>The meeting happens.</b> The bot joins the booked call. It shows up in the participant list as "FlashRev MeetingAgent - [name]". No setup, no link to share.</li>
-    <li><b>The bot captures.</b> It records the call and builds the AI summary: purpose, takeaways, who said what, topics, next steps, and how the client reacted (needs, pain points, positive feedback).</li>
-    <li><b>The deal gets updated.</b> Within a couple of minutes of the call ending, the HubSpot deal receives the next step, a coaching note, and a MEDDPICC map. All tied to the right deal and contact.</li>
-    <li><b>You get tasks.</b> The action items become HubSpot tasks with due dates and priorities, assigned to the deal owner. Tick them off as you do them.</li>
-  </ol>
-</section>
+  <h2>What happens</h2>
+  <p class="sec-sub">Three steps. You are not involved in any of them.</p>
 
-<section id="lands">
-  <div class="step-tag">What lands where</div>
-  <h2>Where to find it on the deal record</h2>
-  <table>
-    <tr><th>What</th><th>Where in HubSpot</th><th>What it contains</th></tr>
-    <tr><td><b>Next step</b></td><td>Deal record, the "Next step" field at the top</td><td>The agreed next actions, tagged with the call date and your initials, e.g. 12/10 "SB" then the steps.</td></tr>
-    <tr><td><b>Coaching note</b></td><td>Deal timeline, in the notes</td><td>A short coaching brief: bottom line, do this on the next call, stop doing, keep doing, and a pre-call checklist.</td></tr>
-    <tr><td><b>MEDDPICC map</b></td><td>Deal timeline, in the notes</td><td>All eight sections, each marked VERIFIED (the client actually said it, with quotes) or OPEN (a gap to fill next call).</td></tr>
-    <tr><td><b>Tasks</b></td><td>Deal record, Tasks tab</td><td>Each action item with a due date and priority, assigned to the deal owner.</td></tr>
-  </table>
-  <p>The deal keeps everything in one place. Anyone opening it sees what happened, what was agreed, what to do next, and where the opportunity stands.</p>
-</section>
-
-<section id="change">
-  <div class="step-tag">How to change it</div>
-  <h2>Three ways, from simplest to most powerful</h2>
-
-  <h3>1. Edit it directly in HubSpot</h3>
-  <p>Everything that lands is normal HubSpot content. No special tool needed.</p>
-  <ul>
-    <li><b>Next step:</b> open the deal, click the field, type the new text, save. It is plain text.</li>
-    <li><b>Coaching or MEDDPICC note:</b> open the note in the timeline, click edit, change the wording, save.</li>
-    <li><b>Tasks:</b> open a task to change its due date, priority, owner, or mark it done. Create your own tasks the usual way.</li>
-  </ul>
-
-  <h3>2. Ask for a regeneration</h3>
-  <p>If the summary or coaching missed something, ask and it gets redone from the same call. The recording and transcript stay available, so a rerun does not need the meeting repeated.</p>
-  <div class="ask">Regenerate the coaching for the Synctera call, it was too soft on pricing.</div>
-  <div class="ask">Redo the next steps on the Synctera deal and put the SOC 2 ask first.</div>
-
-  <h3>3. Pull in the next meeting</h3>
-  <p>The Monday deep dive is already booked. When it ends, the same process runs again: new summary, updated next step, refreshed MEDDPICC, new tasks. You can also ask for it explicitly.</p>
-  <div class="ask">Pull the Monday Synctera demo into the deal and refresh the MEDDPICC.</div>
-
-  <div class="note-box"><b>Undo anything.</b> Every change is logged. "Undo the next-step change from this morning" or "remove the coaching note" reverts it. Nothing overwrites silently, and every update is verified after it is written.</div>
-</section>
-
-<section id="ask">
-  <div class="step-tag">What to ask for</div>
-  <h2>The everyday requests</h2>
-  <div class="grid">
-    <div class="card"><h4>"Update the next step"</h4><p>Change the field text, or ask for it to be rebuilt from the latest call with the same date + initials tag.</p></div>
-    <div class="card"><h4>"Regenerate the coaching"</h4><p>Rebuild the coaching note with a different focus. Pricing, discovery, competitor handling, next-call prep.</p></div>
-    <div class="card"><h4>"Refresh the MEDDPICC"</h4><p>Re-map after a new call: new verified items, updated OPEN gaps, the status line recalculated.</p></div>
-    <div class="card"><h4>"Add a task"</h4><p>"Add a task: send SOC 2 docs by Friday, high priority" and it appears on the deal.</p></div>
-    <div class="card"><h4>"Pull in meeting X"</h4><p>Any booked meeting with the bot can be pulled in and written onto the deal.</p></div>
-    <div class="card"><h4>"Undo that"</h4><p>Any pushed change can be reverted. Say which one.</p></div>
+  <div class="step">
+    <div class="n">1</div>
+    <div><h3>The bot joins your call</h3><p>It looks like a normal participant. No link to share, nothing to set up.</p></div>
   </div>
-</section>
+  <div class="step">
+    <div class="n">2</div>
+    <div><h3>It writes everything down</h3><p>The summary, who said what, what was agreed, and what to do next.</p></div>
+  </div>
+  <div class="step">
+    <div class="n">3</div>
+    <div><h3>It all goes on the deal</h3><p>A minute after the call ends, the HubSpot deal is up to date.</p></div>
+  </div>
 
-<section id="rules">
-  <div class="step-tag">Guardrails</div>
-  <h2>Why you can trust what lands</h2>
-  <ul>
-    <li><b>Only verified data fills fields.</b> If the call did not establish something, it is marked OPEN, not guessed. No invented numbers, quotes, or commitments.</li>
-    <li><b>Client words stay client words.</b> Coaching and MEDDPICC carry the actual quotes when they matter, so you can check the reasoning.</li>
-    <li><b>Every write is read back.</b> After anything lands in HubSpot, it is checked to confirm it actually saved, before anyone is told it is done.</li>
-    <li><b>Nothing overwrites silently.</b> Edits replace exactly what they say they replace, and every change can be undone.</li>
-  </ul>
-</section>
+  <h2>What you'll see</h2>
+  <p class="sec-sub">Four things, on every deal with a recorded call.</p>
+
+  <div class="cards">
+    <div class="card"><span class="tag">Top of the deal</span><h3>Next step</h3><p>What to do next, written out for you.</p></div>
+    <div class="card"><span class="tag">Notes</span><h3>Coaching</h3><p>What went well, what to change, and what to do before the next call.</p></div>
+    <div class="card"><span class="tag">Notes</span><h3>Deal map</h3><p>What we know about the deal, and what is still missing.</p></div>
+    <div class="card"><span class="tag">Tasks</span><h3>Your to-dos</h3><p>Each action, with a due date. Tick them off as you go.</p></div>
+  </div>
+
+  <h2>Want to change something?</h2>
+  <p class="sec-sub">Three easy ways.</p>
+
+  <div class="ways">
+    <div class="way"><h3>1. Just edit it</h3><p>It is all normal HubSpot. Click the field or the note, type over it, save.</p></div>
+    <div class="way"><h3>2. Ask for a redo</h3><p>Not happy with the write-up? Ask for it again. A minute later it is updated.</p></div>
+    <div class="way"><h3>3. Undo it</h3><p>Changed your mind? Say undo. Everything goes back to how it was.</p></div>
+  </div>
+
+  <h2>Try saying</h2>
+  <p class="sec-sub">Plain words are enough.</p>
+
+  <div class="say">Update the next step on the Synctera deal</div>
+  <div class="say">The coaching was too soft on pricing, redo it</div>
+  <div class="say">Add a task, send the compliance docs by Friday</div>
+  <div class="say">Bring in Monday's meeting when it's done</div>
+  <div class="say">Undo that</div>
+
+  <h2>Why you can trust it</h2>
+  <div class="trust">
+    <ul>
+      <li>If the call did not cover it, it says so instead of guessing.</li>
+      <li>Quotes are the client's actual words, so you can check.</li>
+      <li>Every change can be undone, and nothing gets replaced quietly.</li>
+    </ul>
+  </div>
 
 </main>
 
 <footer>
-  <div>Meeting Intelligence Pipeline · the sales-side process</div>
-  <div class="links">
-    <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline">Repository</a>
-    <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/coaching-report.md">Coaching example</a>
-    <a href="https://github.com/jaccobtruax-jpg/meeting-intelligence-pipeline/blob/main/examples/meddpicc-map.md">MEDDPICC example</a>
-  </div>
+  Built on a real call, end to end.
 </footer>
 
 </body>
