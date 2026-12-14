@@ -1,5 +1,7 @@
 # Meeting Intelligence Pipeline
 
+**Live page: https://jaccobtruax-jpg.github.io/meeting-intelligence-pipeline/**
+
 ### Call recording → AI summary → coaching → CRM, end to end
 
 This repo documents a complete working pipeline run on a real sales call: from the moment a meeting bot joins a booked meeting to the moment coaching feedback, next steps, and a MEDDPICC map land in the CRM deal record. Everything below was executed and verified against live APIs, not mocked.
