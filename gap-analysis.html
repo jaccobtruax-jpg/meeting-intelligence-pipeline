@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gap analysis: WeFlow baseline vs FlashLabs</title>
+<meta name="description" content="Synctera's criteria, measured against WeFlow as the baseline. Draft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --blue: #0f3d91; --accent: #2563eb;
+    --soft: #f7f9fc; --green: #15803d; --red: #b91c1c; --amber: #b45309;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); line-height: 1.7; font-size: 17px; background: #fff; }
+  header { text-align: center; padding: 72px 24px 48px; background: linear-gradient(170deg, #ffffff 0%, #eef4ff 70%, #e4efff 100%); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  h1 { font-size: clamp(30px, 4.8vw, 44px); line-height: 1.14; letter-spacing: -0.02em; font-weight: 800; color: var(--blue); }
+  .sub { margin: 20px auto 0; max-width: 620px; font-size: 18px; color: #4b5563; }
+  .draft { display: inline-block; margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); background: #fef3c7; border-radius: 999px; padding: 3px 12px; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 24px 90px; }
+  h2 { font-size: 28px; letter-spacing: -0.015em; font-weight: 800; color: var(--blue); margin: 56px 0 8px; }
+  .sec-sub { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+  p { color: #334155; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14.5px; }
+  th { text-align: left; background: var(--blue); color: #fff; font-weight: 700; padding: 11px 13px; vertical-align: bottom; }
+  th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top; color: #1f2937; }
+  tr:nth-child(even) td { background: var(--soft); }
+  td b { color: var(--ink); }
+  .chip { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 9px; margin-bottom: 4px; }
+  .chip.us { background: #dcfce7; color: var(--green); }
+  .chip.them { background: #fee2e2; color: var(--red); }
+  .chip.even { background: #fef3c7; color: var(--amber); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .col { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .col h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .col ul { margin: 0 0 0 20px; }
+  .col li { font-size: 15px; margin-bottom: 8px; color: #374151; }
+  .owe { border: 1.5px solid #bcd3f7; background: #f5f9ff; border-radius: 14px; padding: 20px 24px; margin: 20px 0; }
+  .owe h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--blue); }
+  .owe ol { margin: 0 0 0 20px; }
+  .owe li { margin-bottom: 8px; font-size: 15.5px; }
+  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 36px 24px 56px; border-top: 1px solid var(--line); }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } table { font-size: 13px; } td, th { padding: 8px 9px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Synctera &middot; gap analysis</div>
+  <h1>WeFlow as the baseline.<br>FlashLabs against it.</h1>
+  <p class="sub">Built from Alex's own criteria across the 12/10 and 12/14 calls, and WeFlow's positioning. Every line says where we stand, and where we still owe him an answer.</p>
+  <div class="draft">Draft</div>
+</header>
+
+<main>
+
+  <h2>The criteria, line by line</h2>
+  <p class="sec-sub">Alex's list, not ours. WeFlow is marked as the baseline he already trusts.</p>
+
+  <table>
+    <tr>
+      <th style="width:17%">Criterion</th>
+      <th style="width:26%">WeFlow (baseline)</th>
+      <th style="width:31%">FlashLabs</th>
+      <th style="width:26%">Gap today</th>
+    </tr>
+    <tr>
+      <td><b>Meeting capture and coaching</b></td>
+      <td><span class="chip them">Weaker</span> Not a meeting product. Depends on what Salesforce holds after the fact.</td>
+      <td><span class="chip us">Stronger</span> Bot joins the meeting, records, and writes the summary, coaching, and deal map to the deal within minutes. Shown live on 12/14 using the 12/10 call.</td>
+      <td>None functionally. Walk the permissioning model next session.</td>
+    </tr>
+    <tr>
+      <td><b>Call access and permissioning</b></td>
+      <td><span class="chip even">Baseline</span> Salesforce-scoped visibility, same limitation Alex described with Ada: tied to deal assignment.</td>
+      <td><span class="chip us">Stronger</span> Org-wide call recordings by default, with permissioning for sensitive calls. CEO visibility without private-mode workarounds.</td>
+      <td>Show the permissioning rules on a real org chart of his team.</td>
+    </tr>
+    <tr>
+      <td><b>Salesforce field automation</b></td>
+      <td><span class="chip them">Leader</span> WeFlow's strongest point. Salesforce-native, $19/user/mo as published.</td>
+      <td><span class="chip even">Close</span> Fields prepopulated from calls and emails with human acceptance. No logging into Salesforce.</td>
+      <td>Map fields against his 4 pipelines. WeFlow wins on native depth today; we win across channels.</td>
+    </tr>
+    <tr>
+      <td><b>Deal Q&amp;A and evidence</b></td>
+      <td><span class="chip them">Weaker</span> Limited to Salesforce context.</td>
+      <td><span class="chip us">Stronger</span> Ask across calls, emails, texts. Commitments quotable for negotiations, his exact ask: "irrefutable proof".</td>
+      <td>Run the evidence retrieval on a real negotiation scenario.</td>
+    </tr>
+    <tr>
+      <td><b>Methodology fit</b></td>
+      <td><span class="chip even">Baseline</span> MEDDPICC into fields.</td>
+      <td><span class="chip us">Stronger</span> Configurable to his compressed MEDDPIC, extracted from conversations as they happen.</td>
+      <td>Configure his hybrid methodology in sandbox before TPRM starts.</td>
+    </tr>
+    <tr>
+      <td><b>Compliance</b></td>
+      <td><span class="chip them">Ahead</span> Already cleared Synctera TPRM. Alex ran the review himself.</td>
+      <td><span class="chip even">In progress</span> SOC 2-class controls, GDPR docs, TPRM pack going out 12/17. Trust center available.</td>
+      <td>TPRM review still to run. WeFlow is ahead on this line, and we say so.</td>
+    </tr>
+    <tr>
+      <td><b>Gmail open tracking with Salesforce</b></td>
+      <td><span class="chip even">Baseline</span> Not addressed in his evaluation criteria for WeFlow.</td>
+      <td><span class="chip even">Open</span> Jaccob researching, committed on 12/14, answer due 12/17.</td>
+      <td>Honest open item. Closed in writing before his gap analysis lands.</td>
+    </tr>
+    <tr>
+      <td><b>Pricing, 5 to 22 seats</b></td>
+      <td><span class="chip them">Cheaper</span> $19/user/mo as published, notetaker excluded.</td>
+      <td><span class="chip even">Comparable</span> $250/seat/mo (15k tokens), $500/seat/mo (40k tokens), annual and volume discounts.</td>
+      <td>Run the 5-seat and 22-seat math side by side, including what WeFlow needs bolted on.</td>
+    </tr>
+    <tr>
+      <td><b>Roadmap and daily usage</b></td>
+      <td><span class="chip even">Baseline</span> Product exists and he has seen it.</td>
+      <td><span class="chip us">Stronger</span> Offer a working session on daily internal usage and the roadmap.</td>
+      <td>Schedule inside the same week.</td>
+    </tr>
+  </table>
+
+  <h2>Where WeFlow is ahead today</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>WeFlow</h3>
+      <ul>
+        <li>TPRM already cleared at Synctera.</li>
+        <li>Salesforce-native field depth.</li>
+        <li>Lower sticker price per seat.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>FlashLabs</h3>
+      <ul>
+        <li>One loop: calls, texts, emails, meetings, coaching, deal map, tasks, all in one command center.</li>
+        <li>Evidence-grade call history, quotable in negotiations.</li>
+        <li>Real-time outputs (Ada's 30-45 minute lag is gone).</li>
+        <li>Coaching he already called useful, on his own words.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What we owe him by Friday</h2>
+  <div class="owe">
+    <ol>
+      <li><b>Gmail open tracking answer</b> with Salesforce, in writing, from Jaccob. Due 12/17.</li>
+      <li><b>SOC 2 + GDPR docs, TPRM pack, and the one-pager.</b> Due 12/17.</li>
+      <li><b>5-to-22 seat expansion pricing,</b> with annual and volume options. Due 12/18.</li>
+      <li><b>The live gap walkthrough</b> when his notes and WeFlow-based analysis arrive. Due 12/18.</li>
+    </ol>
+  </div>
+
+  <p>His timeline: notes and gap analysis this week, shortlist to 2-3, decision by end of December, purchase likely end of January when Ada goes away.</p>
+
+</main>
+
+<footer>
+  Draft, built from Alex's criteria and the 12/10 and 12/14 calls. Honest by design: where WeFlow is ahead, we say so.
+</footer>
+
+</body>
+</html>
